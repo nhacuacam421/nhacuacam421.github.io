@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhà Của Cám - Sỉ trang sức</title>
+<meta name="description" content="Sỉ phụ kiện trang sức order - Nhà Của Cám">
+<meta property="og:title" content="Nhà Của Cám - Sỉ trang sức">
+<meta property="og:description" content="Sỉ phụ kiện trang sức order. Xem mẫu, đặt hàng và theo dõi đơn online.">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #fff; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, sans-serif; color: #a67c3d; font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="loading">Đang tải Nhà Của Cám…</div>
+<iframe id="app" title="Nhà Của Cám" allow="clipboard-write; clipboard-read; fullscreen"></iframe>
+<script>
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbzyH3mr79-SJgO2wMpnIWAEreYHu0lvUo7hkuZZc8YudhikX0KaXk4bFFHVikYFjXMX/exec';
+  var f = document.getElementById('app');
+  f.onload = function () { document.getElementById('loading').style.display = 'none'; };
+  f.src = APP_URL + location.search;
+</script>
+</body>
+</html>
