@@ -22,6 +22,21 @@
   var f = document.getElementById('app');
   f.onload = function () { document.getElementById('loading').style.display = 'none'; };
   f.src = APP_URL + location.search;
+  // Giữ giỏ hàng của khách ở trang này (bộ nhớ của khung nhúng có thể bị trình duyệt xóa)
+  var KEYS = ['ncc_cart', 'ncc_orders', 'ncc_pending'];
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.ncc !== 1 || !/\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
+    try {
+      if (d.op === 'get') {
+        var o = {};
+        KEYS.forEach(function (k) { o[k] = localStorage.getItem(k); });
+        e.source.postMessage({ ncc: 1, op: 'data', data: o }, e.origin);
+      } else if (d.op === 'set' && KEYS.indexOf(d.k) >= 0) {
+        if (d.v == null) localStorage.removeItem(d.k); else localStorage.setItem(d.k, String(d.v).slice(0, 200000));
+      }
+    } catch (x) {}
+  });
 </script>
 </body>
 </html>
